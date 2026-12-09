@@ -1,0 +1,1 @@
+export const config = {"appScheme":"salaty://janaza/","turnstileSiteKey":"","playStoreUrl":"https://play.google.com/store/apps/details?id=com.islamic.salaty","privacyUrl":"https://salatyapp.github.io/salaty-privacy-policy/","functionsUrl":"https://qqacqcmtbzwbvmjzecai.supabase.co/functions/v1/"};
