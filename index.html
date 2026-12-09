@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px
 .progress-top{position:fixed;z-index:20;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--gold))}
 header{position:sticky;top:0;z-index:15;background:rgba(7,19,38,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
 nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.02em;font-size:1.18rem}.brand-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#b8d8a6,#267d69);color:#082033;font-size:1.45rem;box-shadow:0 7px 28px #4d9b8060}.brand small{display:block;font-size:.62rem;letter-spacing:.18em;color:var(--gold);font-weight:700;margin-top:-4px}
-.navlinks{display:flex;gap:28px;color:#c4cede;font-size:.9rem}.navlinks a:hover{color:var(--gold)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:12px 19px;font-weight:800;font-size:.9rem;transition:.2s}.nav-cta,.btn.gold{background:linear-gradient(135deg,#f1d88f,#c8a64d);color:#142137;box-shadow:0 9px 28px #d5b75b28}.btn.outline{border:1px solid var(--line);background:#ffffff08;color:var(--text)}.btn:hover,.nav-cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.navlinks{display:flex;gap:28px;color:#c4cede;font-size:.9rem}.nav-actions{display:flex;align-items:center;gap:10px}.language-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}#languageSelect{appearance:none;background:#ffffff0b;color:#f6f5ef;border:1px solid var(--line);border-radius:99px;padding:10px 12px;font:700 .78rem "DM Sans",sans-serif;cursor:pointer}#languageSelect option{background:#10233b;color:#fff}.navlinks a:hover{color:var(--gold)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:12px 19px;font-weight:800;font-size:.9rem;transition:.2s}.nav-cta,.btn.gold{background:linear-gradient(135deg,#f1d88f,#c8a64d);color:#142137;box-shadow:0 9px 28px #d5b75b28}.btn.outline{border:1px solid var(--line);background:#ffffff08;color:var(--text)}.btn:hover,.nav-cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
 .hero{min-height:690px;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:54px;padding:70px 0 82px;position:relative}.kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid var(--line);border-radius:99px;color:var(--gold2);background:#ffffff08;font-size:.78rem;font-weight:800;letter-spacing:.06em}.dot{width:7px;height:7px;background:#76c5a5;border-radius:50%;box-shadow:0 0 12px #76c5a5}
 h1{font-size:clamp(3rem,6vw,5.5rem);line-height:1.02;letter-spacing:-.065em;margin:23px 0 20px;max-width:650px}h1 span{color:var(--gold)}.hero-copy{font-size:1.1rem;color:var(--muted);max-width:570px}.hero-ar{font:2.05rem "Amiri",serif;color:var(--gold2);margin:19px 0 2px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.subnote{font-size:.78rem;color:#8999b0;margin-top:18px}
 .hero-visual{position:relative;min-height:550px;display:grid;place-items:center}.hero-visual:before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;background:#d4b75c18;filter:blur(65px)}.hero-banner{position:relative;width:100%;max-width:670px;border:1px solid #d8bf7050;border-radius:25px;overflow:hidden;box-shadow:0 35px 100px #0009;transform:rotate(1deg)}.hero-banner img{display:block;width:100%;height:auto}.float-chip{position:absolute;bottom:22px;left:0;padding:12px 16px;border:1px solid var(--line);border-radius:15px;background:#10233beF;color:var(--gold2);font-size:.8rem;box-shadow:0 14px 38px #0006}
@@ -30,7 +30,8 @@ section{padding:100px 0}.section-head{text-align:center;max-width:720px;margin:0
 footer{border-top:1px solid #ffffff12;padding:28px 0;color:#91a0b6;font-size:.8rem}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.footlinks{display:flex;gap:20px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:20px;padding-top:58px}.hero-visual{min-height:0;padding:10px 0 35px}.hero-banner{max-width:600px}.feature-grid{grid-template-columns:repeat(2,1fr)}.showcase,.showcase:nth-of-type(even){grid-template-columns:1fr;gap:30px;margin-bottom:75px}.showcase:nth-of-type(even) .shot{order:0}.showcase-copy{max-width:680px}.shot{max-width:620px;margin:auto;width:100%}.devices{grid-template-columns:1fr;padding:36px}.trust-row{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.wrap{width:min(100% - 30px,var(--max))}nav{height:66px}.navlinks{display:none}.nav-cta{font-size:.76rem;padding:10px 13px}.brand{font-size:1rem}.brand-icon{width:37px;height:37px}.hero{padding:48px 0 45px;min-height:0}h1{font-size:clamp(2.7rem,13vw,4rem)}.hero-copy{font-size:1rem}.hero-ar{font-size:1.7rem}.hero-visual{padding-bottom:28px}.float-chip{font-size:.7rem;bottom:0;left:4px}.trust-row{gap:18px;padding:20px 0}.trust-item{font-size:.76rem}section{padding:72px 0}.section-head{margin-bottom:34px}.feature-grid{grid-template-columns:1fr}.feature{padding:20px}.showcase-copy h3{font-size:2rem}.shot{padding:6px;border-radius:20px}.shot img{border-radius:14px}.devices{padding:27px 22px;border-radius:22px}.device-icons{font-size:1.5rem;letter-spacing:5px}.download-card{padding:48px 18px}.foot{align-items:flex-start;flex-direction:column}.footlinks{gap:14px}}
+@media(max-width:560px){.nav-actions{gap:7px}#languageSelect{padding:9px 8px}.wrap{width:min(100% - 30px,var(--max))}nav{height:66px}.navlinks{display:none}.nav-cta{font-size:.76rem;padding:10px 13px}.brand{font-size:1rem}.brand-icon{width:37px;height:37px}.hero{padding:48px 0 45px;min-height:0}h1{font-size:clamp(2.7rem,13vw,4rem)}.hero-copy{font-size:1rem}.hero-ar{font-size:1.7rem}.hero-visual{padding-bottom:28px}.float-chip{font-size:.7rem;bottom:0;left:4px}.trust-row{gap:18px;padding:20px 0}.trust-item{font-size:.76rem}section{padding:72px 0}.section-head{margin-bottom:34px}.feature-grid{grid-template-columns:1fr}.feature{padding:20px}.showcase-copy h3{font-size:2rem}.shot{padding:6px;border-radius:20px}.shot img{border-radius:14px}.devices{padding:27px 22px;border-radius:22px}.device-icons{font-size:1.5rem;letter-spacing:5px}.download-card{padding:48px 18px}.foot{align-items:flex-start;flex-direction:column}.footlinks{gap:14px}}
+html[dir="rtl"] body{font-family:"Amiri","DM Sans",serif}html[dir="rtl"] .hero-ar{font-size:2.3rem}html[dir="rtl"] .hero{direction:rtl}html[dir="rtl"] .showcase{direction:rtl}html[dir="rtl"] .showcase:nth-of-type(even) .shot{order:0}html[dir="rtl"] .foot{direction:rtl}html[dir="rtl"] .play-badge{text-align:right}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -39,7 +40,7 @@ footer{border-top:1px solid #ffffff12;padding:28px 0;color:#91a0b6;font-size:.8r
 <header><div class="wrap"><nav>
 <a class="brand" href="#top"><span class="brand-icon">۞</span><span>SALATY<small>صلاتي</small></span></a>
 <div class="navlinks"><a href="#features">Fonctionnalités</a><a href="#screens">Découvrir l’app</a><a href="#multi">Multi-écrans</a></div>
-<a class="nav-cta" href="#download">Télécharger <span>↗</span></a>
+<div class="nav-actions"><label class="language-label" for="languageSelect">Langue</label><select id="languageSelect" aria-label="Choose language"><option value="fr">FR</option><option value="en">EN</option><option value="ar">ع</option></select><a class="nav-cta" href="#download">Télécharger <span>↗</span></a></div>
 </nav></div></header>
 <main id="top">
 <div class="wrap"><section class="hero">
@@ -84,6 +85,142 @@ footer{border-top:1px solid #ffffff12;padding:28px 0;color:#91a0b6;font-size:.8r
 <footer><div class="wrap foot"><a class="brand" href="#top"><span class="brand-icon">۞</span><span>SALATY<small>صلاتي</small></span></a><span>© <span id="year"></span> Salaty. Tous droits réservés.</span><div class="footlinks"><a href="#features">Fonctionnalités</a><a href="#screens">Captures</a><a href="#top">Retour en haut ↑</a></div></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+
+const i18n = {
+fr: {
+  title:"Salaty — Votre compagnon spirituel", description:"Salaty — application islamique gratuite et sans publicité : horaires de prière, Coran, Hifz, Adhkar, Qibla et SalatyBot.",
+  nav:["Fonctionnalités","Découvrir l’app","Multi-écrans"], download:"Télécharger",
+  kicker:"GRATUITE · SANS PUBLICITÉ", heroTitle:"Votre compagnon<br>pour une vie <span>spirituelle</span> au quotidien.",
+  heroCopy:"La prière, le Coran, les invocations et des outils intelligents réunis dans une seule application, avec une expérience élégante et apaisante.",
+  heroAr:"رفيقك اليومي للعبادة", discover:"Découvrir Salaty", seeFeatures:"Voir les fonctionnalités",
+  subnote:"Téléphone · Tablette · Écran de mosquée · Montre · Voiture compatible",
+  trust:[["100 % gratuite","Sans abonnement"],["Sans publicité","Une expérience sereine"],["Coran complet","Lecture et écoute"],["Multi-écrans","Du mobile à la voiture"]],
+  featureHead:["L’essentiel, au même endroit","Tout ce qui accompagne<br>votre quotidien.","Des outils utiles, réunis dans une interface pensée pour rester claire et agréable."],
+  features:[
+   ["Horaires & Adhan","Horaires de prière, compte à rebours, Qibla et choix parmi plus de 35 muezzins."],
+   ["Coran & Mushaf","Les 114 sourates, lecture du Mushaf, récitateurs et écoute hors ligne."],
+   ["Coach Hifz","Récitez, répétez, masquez les versets et suivez votre progression de mémorisation."],
+   ["Adhkar & invocations","Rappels du matin et du soir, invocations et compteur Tasbih."],
+   ["SalatyBot IA","Un assistant islamique guidé avec des références au Coran et aux hadiths."],
+   ["Live des deux Haram","Retrouvez des chaînes en direct de La Mecque, Médine et d’autres lieux."],
+   ["Qibla & mosquées","Direction de la Qibla et découverte des mosquées à proximité."],
+   ["Scanner Halal","Le scanner At-Tayyibat aide à consulter les produits et leurs ingrédients."],
+   ["Écrans de mosquée","Un mode TV dédié à l’affichage des horaires, de l’Iqama et des rappels."]
+  ],
+  screenHead:["Découvrez l’application","Une expérience soignée,<br>écran après écran.","Explorez quelques-unes des fonctionnalités de Salaty à travers les véritables captures de l’application."],
+  showcases:[
+   ["01 — ACCUEIL & PRIÈRES","Votre journée rythmée par la prière.","Retrouvez vos horaires, la prochaine prière, l’orientation et des rappels dans une vue d’ensemble élégante.","Horaires précis|Qibla|Compte à rebours"],
+   ["02 — SALATYBOT","Un assistant pour approfondir vos connaissances.","Posez vos questions et explorez des réponses accompagnées de versets et de références aux hadiths.","Assistant IA|Coran|Hadiths"],
+   ["03 — ADHKAR","Gardez vos invocations à portée de main.","Parcourez les adhkar du matin et du soir, lisez les textes et utilisez le compteur intégré.","Matin & soir|Tasbih|Invocations"],
+   ["04 — ADHAN","Un rappel immersif au moment de la prière.","Un affichage plein écran met en valeur l’heure, la prière concernée et l’appel à la prière.","Plein écran|Muezzins|Notifications"],
+   ["05 — CORAN AUDIO","Écoutez et retrouvez vos sourates.","Parcourez les sourates, choisissez un récitateur et préparez votre écoute, même hors ligne.","114 sourates|Récitateurs|Hors ligne"],
+   ["06 — MUSHAF","Retrouvez le confort du Mushaf.","Une lecture visuelle du Coran avec pages richement ornées et commandes de navigation.","Pages du Mushaf|Signets|Zoom"],
+   ["07 — MÉMORISATION","Progressez dans votre Hifz, à votre rythme.","Écoutez, récitez et répétez les passages pour accompagner votre apprentissage.","Répétition|Récitation|Progression"],
+   ["08 — DIRECT","Restez connecté aux lieux saints.","Accédez aux chaînes en direct proposées depuis La Mecque, Médine et d’autres lieux.","La Mecque|Médine|Direct"]
+  ],
+  multi:["Une application, plusieurs écrans","Vous accompagne au-delà du téléphone.","Salaty propose des expériences adaptées au téléphone et à la tablette, à l’écran TV de mosquée, aux montres Wear OS et aux systèmes compatibles en voiture."],
+  download:["Commencez dès aujourd’hui","Faites une place à Salaty<br>dans votre quotidien.","Téléchargez gratuitement l’application et retrouvez vos outils essentiels dans un seul espace, sans publicité.","DISPONIBLE SUR","Google Play","Partagez Salaty autour de vous — une sadaqa jariya, إن شاء الله."],
+  footer:["Tous droits réservés.","Fonctionnalités","Captures","Retour en haut ↑"]
+},
+en: {
+  title:"Salaty — Your spiritual companion", description:"Salaty — a free, ad-free Islamic app for prayer times, Quran, Hifz, Adhkar, Qibla and SalatyBot.",
+  nav:["Features","Explore the app","Multi-screen"], download:"Download",
+  kicker:"FREE · AD-FREE", heroTitle:"Your companion<br>for a more <span>spiritual</span> everyday life.",
+  heroCopy:"Prayer, the Quran, daily supplications and smart tools come together in one app, with an elegant and calming experience.",
+  heroAr:"رفيقك اليومي للعبادة", discover:"Discover Salaty", seeFeatures:"Explore features",
+  subnote:"Phone · Tablet · Mosque display · Watch · Compatible cars",
+  trust:[["100% free","No subscription"],["Ad-free","A peaceful experience"],["Complete Quran","Read and listen"],["Multi-screen","From phone to car"]],
+  featureHead:["Everything in one place","Made for your<br>everyday journey.","Useful tools brought together in a clear, comfortable interface."],
+  features:[
+   ["Prayer times & Adhan","Prayer schedules, next-prayer countdown, Qibla and a choice of 35+ muezzins."],
+   ["Quran & Mushaf","All 114 surahs, Mushaf reading, reciters and offline listening."],
+   ["Hifz Coach","Recite, repeat, hide verses and follow your memorization progress."],
+   ["Adhkar & duas","Morning and evening remembrances, supplications and a Tasbih counter."],
+   ["SalatyBot AI","A guided Islamic assistant with Quran and Hadith references."],
+   ["Live from the Haramain","Watch live channels from Makkah, Madinah and other locations."],
+   ["Qibla & mosques","Find the Qibla direction and discover nearby mosques."],
+   ["Halal Scanner","The At-Tayyibat scanner helps you review products and ingredients."],
+   ["Mosque displays","A dedicated TV mode for prayer times, Iqama and reminders."]
+  ],
+  screenHead:["Explore the app","A thoughtful experience,<br>screen by screen.","Discover Salaty’s features through real screenshots from the app."],
+  showcases:[
+   ["01 — HOME & PRAYER","A day guided by prayer.","See prayer times, the next prayer, direction and reminders in one elegant overview.","Accurate times|Qibla|Countdown"],
+   ["02 — SALATYBOT","An assistant to deepen your knowledge.","Ask questions and explore answers supported by Quran verses and Hadith references.","AI assistant|Quran|Hadith"],
+   ["03 — ADHKAR","Keep your daily supplications close.","Browse morning and evening adhkar, read each text and use the built-in counter.","Morning & evening|Tasbih|Duas"],
+   ["04 — ADHAN","An immersive reminder at prayer time.","A full-screen view highlights the time, the prayer and the call to prayer.","Full screen|Muezzins|Notifications"],
+   ["05 — QURAN AUDIO","Listen to and find your surahs.","Browse surahs, choose a reciter and prepare your listening, even offline.","114 surahs|Reciters|Offline"],
+   ["06 — MUSHAF","Enjoy the familiar Mushaf reading experience.","Read the Quran with richly ornamented pages and easy navigation controls.","Mushaf pages|Bookmarks|Zoom"],
+   ["07 — MEMORIZATION","Build your Hifz at your own pace.","Listen, recite and repeat passages to support your learning.","Repeat|Recitation|Progress"],
+   ["08 — LIVE","Stay connected to the holy sites.","Access live channels from Makkah, Madinah and other locations.","Makkah|Madinah|Live"]
+  ],
+  multi:["One app, many screens","With you beyond your phone.","Salaty offers experiences for phones and tablets, mosque TV displays, Wear OS watches and compatible in-car systems."],
+  download:["Get started today","Make room for Salaty<br>in your everyday life.","Download the app for free and bring your essential tools together in one ad-free place.","GET IT ON","Google Play","Share Salaty with others — a sadaqah jariyah, in shaa Allah."],
+  footer:["All rights reserved.","Features","Screenshots","Back to top ↑"]
+},
+ar: {
+  title:"صلاتي — رفيقك اليومي للعبادة", description:"صلاتي — تطبيق إسلامي مجاني وبدون إعلانات لمواقيت الصلاة والقرآن والحفظ والأذكار والقبلة وصلاتي بوت.",
+  nav:["المميزات","اكتشف التطبيق","يعمل على عدة شاشات"], download:"تحميل",
+  kicker:"مجاني · بدون إعلانات", heroTitle:"رفيقك اليومي<br>لحياة <span>إيمانية</span> أكثر قرباً.",
+  heroCopy:"الصلاة والقرآن والأذكار والأدوات الذكية، كلها في تطبيق واحد بتجربة أنيقة ومريحة.",
+  heroAr:"رفيقك اليومي للعبادة", discover:"اكتشف صلاتي", seeFeatures:"تعرّف على المميزات",
+  subnote:"الهاتف · الجهاز اللوحي · شاشة المسجد · الساعة · السيارة",
+  trust:[["مجاني 100٪","بدون اشتراك"],["بدون إعلانات","تجربة هادئة"],["القرآن كاملاً","قراءة واستماع"],["شاشات متعددة","من الهاتف إلى السيارة"]],
+  featureHead:["كل ما تحتاجه في مكان واحد","رفيق يومك<br>في كل خطوة.","أدوات مفيدة ضمن واجهة واضحة ومريحة للاستخدام."],
+  features:[
+   ["مواقيت الصلاة والأذان","مواقيت الصلاة والعد التنازلي للصلاة القادمة والقبلة وأكثر من 35 صوتاً للأذان."],
+   ["القرآن والمصحف","السور الـ114 وقراءة المصحف والاستماع إلى القرّاء دون اتصال."],
+   ["مساعد الحفظ","اقرأ وكرّر وأخفِ الآيات وتابع تقدّمك في حفظ القرآن."],
+   ["الأذكار والأدعية","أذكار الصباح والمساء والأدعية وعداد التسبيح."],
+   ["صلاتي بوت بالذكاء الاصطناعي","مساعد إسلامي موجّه مع الاستشهاد بالقرآن الكريم والحديث الشريف."],
+   ["البث المباشر للحرمين","تابع القنوات المباشرة من مكة المكرمة والمدينة المنورة ومناطق أخرى."],
+   ["القبلة والمساجد","تحديد اتجاه القبلة واكتشاف المساجد القريبة."],
+   ["الماسح الحلال","يساعدك ماسح الطيبات على الاطلاع على المنتجات ومكوّناتها."],
+   ["شاشات المساجد","وضع تلفاز مخصص لعرض المواقيت والإقامة والتنبيهات."]
+  ],
+  screenHead:["اكتشف التطبيق","تجربة متقنة،<br>شاشة بعد شاشة.","تعرّف على مميزات صلاتي من خلال صور حقيقية من داخل التطبيق."],
+  showcases:[
+   ["01 — الرئيسية والصلاة","يومك منظم حول الصلاة.","تابع المواقيت والصلاة القادمة واتجاه القبلة والتنبيهات في واجهة واحدة أنيقة.","مواقيت دقيقة|القبلة|العد التنازلي"],
+   ["02 — صلاتي بوت","مساعد يعينك على زيادة المعرفة.","اطرح أسئلتك واستكشف إجابات مدعومة بآيات قرآنية ومراجع من الحديث الشريف.","مساعد ذكي|القرآن|الحديث"],
+   ["03 — الأذكار","اجعل أذكارك اليومية قريبة منك.","تصفّح أذكار الصباح والمساء واقرأ النصوص واستخدم عداد التسبيح.","الصباح والمساء|التسبيح|الأدعية"],
+   ["04 — الأذان","تنبيه مميز عند حلول وقت الصلاة.","تعرض الشاشة الكاملة الوقت والصلاة المعنية ونداء الأذان.","شاشة كاملة|المؤذنون|التنبيهات"],
+   ["05 — القرآن الصوتي","استمع إلى سور القرآن بسهولة.","تصفّح السور واختر قارئك المفضل واستمتع بالاستماع حتى دون اتصال.","114 سورة|القرّاء|دون اتصال"],
+   ["06 — المصحف","اقرأ القرآن بتجربة قريبة من المصحف.","تصفّح صفحات مزخرفة مع أدوات سهلة للتنقل والتحكم.","صفحات المصحف|العلامات|التكبير"],
+   ["07 — الحفظ","تقدّم في حفظ القرآن حسب وتيرتك.","استمع واقرأ وكرّر الآيات لدعم رحلة الحفظ.","التكرار|التلاوة|التقدم"],
+   ["08 — البث المباشر","ابقَ على اتصال بالحرمين الشريفين.","شاهد القنوات المباشرة من مكة والمدينة ومواقع أخرى.","مكة المكرمة|المدينة المنورة|مباشر"]
+  ],
+  multi:["تطبيق واحد، شاشات متعددة","معك أينما كنت، وليس على الهاتف فقط.","يقدم صلاتي تجربة مناسبة للهواتف والأجهزة اللوحية وشاشات المساجد وساعات Wear OS وأنظمة السيارات المتوافقة."],
+  download:["ابدأ اليوم","اجعل صلاتي جزءاً<br>من يومك.","حمّل التطبيق مجاناً واجمع أدواتك الأساسية في مكان واحد وبدون إعلانات.","متوفر على","Google Play","شارك صلاتي مع من تحب — صدقة جارية بإذن الله."],
+  footer:["جميع الحقوق محفوظة.","المميزات","صور التطبيق","العودة إلى الأعلى ↑"]
+}
+};
+function applyLanguage(lang){
+ const t=i18n[lang]||i18n.fr, $=s=>document.querySelectorAll(s);
+ document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.title=t.title; document.querySelector('meta[name="description"]').content=t.description;
+ const set=(selector,values)=>$(selector).forEach((el,i)=>{if(values[i]!==undefined)el.innerHTML=values[i]});
+ set(".navlinks a",t.nav); document.querySelector(".nav-cta").innerHTML=t.download+" <span>↗</span>";
+ document.querySelector(".language-label").textContent=lang==="ar"?"اللغة":lang==="en"?"Language":"Langue";
+ document.querySelector(".kicker").innerHTML='<span class="dot"></span> '+t.kicker;
+ document.querySelector("h1").innerHTML=t.heroTitle;
+ document.querySelector(".hero-copy").textContent=t.heroCopy;
+ document.querySelector(".hero-ar").textContent=t.heroAr;
+ const heroButtons=$(".actions a"); heroButtons[0].innerHTML=t.discover+" <span>→</span>"; heroButtons[1].textContent=t.seeFeatures;
+ document.querySelector(".subnote").textContent=t.subnote;
+ $(".trust-item").forEach((el,i)=>{el.innerHTML="<b>"+t.trust[i][0]+"</b>"+t.trust[i][1]});
+ const fh=$(".section-head")[0]; fh.querySelector(".eyebrow").textContent=t.featureHead[0]; fh.querySelector("h2").innerHTML=t.featureHead[1]; fh.querySelector("p").textContent=t.featureHead[2];
+ $(".feature").forEach((el,i)=>{el.querySelector("h3").textContent=t.features[i][0];el.querySelector("p").textContent=t.features[i][1]});
+ const sh=$(".section-head")[1]; sh.querySelector(".eyebrow").textContent=t.screenHead[0];sh.querySelector("h2").innerHTML=t.screenHead[1];sh.querySelector("p").textContent=t.screenHead[2];
+ $(".showcase").forEach((el,i)=>{const d=t.showcases[i],c=el.querySelector(".showcase-copy");c.querySelector(".number").textContent=d[0];c.querySelector("h3").textContent=d[1];c.querySelector("p").textContent=d[2];c.querySelector(".tags").innerHTML=d[3].split("|").map(x=>'<span class="tag">'+x+'</span>').join("")});
+ const dev=$(".devices")[0];dev.querySelector(".eyebrow").textContent=t.multi[0];dev.querySelector("h2").textContent=t.multi[1];dev.querySelector("p").textContent=t.multi[2];
+ const dl=$(".download-card")[0];dl.querySelector(".eyebrow").textContent=t.download[0];dl.querySelector("h2").innerHTML=t.download[1];dl.querySelector("p").textContent=t.download[2];dl.querySelector(".play-badge small").textContent=t.download[3];dl.querySelector(".play-badge strong").textContent=t.download[4];dl.querySelectorAll("p")[1].textContent=t.download[5];
+ const foot=$("footer")[0];foot.querySelector(".foot > span").innerHTML='© <span id="year">'+new Date().getFullYear()+'</span> Salaty. '+t.footer[0];set(".footlinks a",t.footer.slice(1));
+ document.querySelector("#languageSelect").value=lang;
+ try{localStorage.setItem("salaty-language",lang)}catch(e){}
+}
+document.getElementById("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
+let saved="fr";try{saved=localStorage.getItem("salaty-language")||"fr"}catch(e){}
+applyLanguage(saved);
+
 const bar=document.getElementById('progress');
 addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%'},{passive:true});
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
