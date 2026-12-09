@@ -1,1 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Politique de confidentialité de Salaty</title>
+  <link rel="stylesheet" href="../portal.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="../">Salaty</a>
+      <a href="#deletion">Suppression de compte</a>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>Politique de confidentialité de Salaty</h1>
+        <p class="mosque-name">Dernière mise à jour — 9 décembre 2026</p>
+      </div>
 
+      <section class="panel">
+        <p>Salaty (<code>com.islamic.salaty</code>) est éditée par Takouk Seidi. Pour toute question sur cette politique ou sur vos données, écrivez à <a href="mailto:drtak34@gmail.com">drtak34@gmail.com</a>.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Utilisation sur l’appareil</h2>
+        <p>Salaty enregistre sur l’appareil des préférences comme la ville sélectionnée, la méthode de calcul des horaires, les réglages de notification et la progression de lecture. Les horaires de prière et la direction de la Qibla peuvent être calculés sur l’appareil à partir d’une ville ou de coordonnées. La lecture du Coran et la consultation des horaires sont accessibles sans compte.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Localisation, météo et carte des mosquées</h2>
+        <p>Si vous activez la localisation automatique, Salaty utilise les coordonnées fournies par Android. Vous pouvez également choisir une ville manuellement. Selon la fonction utilisée, le nom de la ville, les coordonnées ou la zone de recherche peuvent être transmis à OpenWeather pour la météo, à GeoNames pour le fuseau horaire, et à des services de cartographie et de géocodage OpenStreetMap, Nominatim, Photon ou Overpass pour la recherche de lieux et de mosquées. Lorsque vous ouvrez un itinéraire dans Google Maps, le service de cartes reçoit le lieu de destination. Vous pouvez gérer l’autorisation de localisation dans les paramètres Android.</p>
+      </section>
+
+      <section class="panel">
+        <h2>SalatyBot</h2>
+        <p>Lorsque vous envoyez une question, le texte, le contexte nécessaire à la réponse et, selon le mode utilisé, des messages précédents de la conversation peuvent être transmis au service configuré pour générer la réponse, notamment Cerebras ou un serveur compatible. Cette transmission sert à traiter la demande. Évitez d’inclure des coordonnées personnelles, des informations médicales ou d’autres renseignements sensibles dans vos questions.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Microphone, appareil photo et recherche de produits</h2>
+        <p>Le microphone est utilisé lorsque vous lancez une fonction de reconnaissance vocale, comme l’exercice de récitation. La reconnaissance dépend du service vocal configuré sur Android, qui peut traiter l’audio en ligne. L’appareil photo peut être utilisé pour lire un code-barres ou une liste d’ingrédients. Lors d’une recherche de produit, le code-barres ou le terme recherché peut être envoyé à Open Food Facts. Vous pouvez retirer les autorisations de microphone et de caméra dans les paramètres Android.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Fonctions pour les mosquées et les imams</h2>
+        <p>Si vous envoyez une inscription ou une suggestion, les informations saisies dans le formulaire, comme le nom, l’adresse électronique et les détails de la mosquée, sont transmises au service qui gère cette demande. Certaines fonctions utilisent des services Google, dont Firebase ou Google Apps Script, pour recevoir ou enregistrer ces informations.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Avis de janaza (écrans de mosquée, carte mobile et portail)</h2>
+        <p>Lorsqu’une mosquée active le module Janaza, un proche peut proposer un avis sur le portail en transmettant uniquement les informations nécessaires à la prière (nom du défunt, date et heure, lieu public de la prière, cimetière facultatif) et un contact privé. Ce contact sert exclusivement à la vérification par l’imam habilité pour la mosquée ; il reste absent des fiches publiques, des écrans TV, des codes QR et des cartes exportées. Le pilote exclut les photos, pièces justificatives, adresses privées et causes du décès.</p>
+        <p>Les avis validés sont diffusés avec un identifiant de version afin de signaler toute correction ou retrait. Sur l’écran TV de la mosquée, le cache local est masqué automatiquement hors connexion au-delà de la durée maximale définie. Sur téléphone, la fiche consultée reste temporairement en cache pour fonctionner sans réseau (par exemple au cimetière) et est purgée dès son expiration ou son retrait. Vous pouvez masquer localement les avis d’une mosquée ou déposer un signalement (« Opposition famille / Signaler ») via le portail protégé par Cloudflare Turnstile.</p>
+      </section>
+
+      <section class="panel" id="deletion">
+        <h2>Suppression de compte (Panneau imam Janaza)</h2>
+        <p>Un imam disposant d’un accès au panneau web Janaza peut demander la suppression de son compte et de ses données personnelles d’inscription sans avoir besoin de l’application mobile : écrivez à <a href="mailto:drtak34@gmail.com?subject=Suppression%20compte%20imam%20Janaza">drtak34@gmail.com</a> depuis l’adresse électronique associée au compte en précisant « Suppression compte imam Janaza » et l’identifiant ou le nom de la mosquée concernée.</p>
+        <p>La révocation du mandat bloque immédiatement toute nouvelle publication, tandis que les journaux de traçabilité strictement nécessaires à la preuve des avis déjà publiés peuvent être conservés pendant la durée légale applicable sous forme minimisée.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Diagnostic technique, contenu en ligne et prestataires</h2>
+        <p>Salaty utilise Firebase Crashlytics dans les versions de production pour recevoir des rapports de plantage et Firebase Performance pour mesurer les performances. Ces services peuvent traiter des informations techniques telles que la version de l’application, les caractéristiques de l’appareil, des identifiants techniques, les erreurs et des mesures de performance. Les services de contenu en ligne, comme les fournisseurs de récitations ou de vidéos, reçoivent les requêtes nécessaires à la lecture ou au téléchargement. Comme pour toute requête Internet, le prestataire qui la reçoit peut voir des informations techniques telles que l’adresse IP.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Conservation et demandes relatives aux données</h2>
+        <p>Les préférences et la progression stockées sur l’appareil peuvent être effacées depuis les paramètres Android de Salaty. Cette action efface aussi les autres données locales de l’application. Les données transmises à des prestataires peuvent être conservées selon leurs propres paramètres et politiques. Pour obtenir des précisions sur les données sous le contrôle de l’éditeur, demander leur correction ou demander leur suppression, écrivez à <a href="mailto:drtak34@gmail.com">drtak34@gmail.com</a> en indiquant la fonction concernée.</p>
+        <p>Firebase chiffre ses échanges en transit. D’après sa documentation, Crashlytics conserve les rapports de plantage et les identifiants associés pendant 90 jours avant d’entamer leur suppression. Firebase Performance conserve les événements associés à une adresse IP pendant 30 jours. Pour les données liées à l’installation et les mesures désidentifiées, ce délai est de 60 jours.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Informations des principaux prestataires</h2>
+        <ul>
+          <li>Google et Firebase — <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a> · <a href="https://firebase.google.com/support/privacy" rel="noopener">firebase.google.com/support/privacy</a></li>
+          <li>Cerebras — <a href="https://www.cerebras.ai/privacy-policy" rel="noopener">cerebras.ai/privacy-policy</a></li>
+          <li>OpenWeather — <a href="https://openweather.co.uk/privacy-policy" rel="noopener">openweather.co.uk/privacy-policy</a></li>
+          <li>OpenStreetMap — <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">osmfoundation.org/wiki/Privacy_Policy</a></li>
+          <li>Open Food Facts — <a href="https://world.openfoodfacts.org/privacy" rel="noopener">world.openfoodfacts.org/privacy</a></li>
+          <li>Supabase (si activé pour le module Janaza) — <a href="https://supabase.com/privacy" rel="noopener">supabase.com/privacy</a></li>
+          <li>Cloudflare Turnstile (portail web Janaza) — <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">cloudflare.com/privacypolicy</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
