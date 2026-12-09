@@ -1,1 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; frame-src https://challenges.cloudflare.com; connect-src 'self' https:; form-action 'self'; object-src 'none'; base-uri 'none'">
+  <title>Avis de janaza – Salaty</title>
+  <link rel="stylesheet" href="../portal.css">
+  <script type="module" src="../portal.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="wordmark">Salaty</div>
+      <label class="language">
+        <span data-label="language">Langue</span>
+        <select id="language">
+          <option value="fr">Français</option>
+          <option value="ar" lang="ar">العربية</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </label>
+    </header>
+    <main>
+      <aside id="app-banner" class="panel app-banner" hidden>
+        <p class="app-banner-text" data-label="appBanner">Consulter cet avis hors ligne et partager la carte dans l’application Salaty.</p>
+        <div class="actions">
+          <a id="open-app" class="btn-link primary" data-label="openApp">Ouvrir dans Salaty</a>
+          <a id="install-app" class="btn-link secondary" data-label="installApp" target="_blank" rel="noopener">Télécharger Salaty</a>
+        </div>
+      </aside>
+      <div class="heading">
+        <p id="mosque-name" class="mosque-name" dir="auto" hidden></p>
+        <h1 data-label="title">Avis de janaza</h1>
+        <a id="all-notices" data-label="allNotices" hidden>Tous les avis de la mosquée</a>
+      </div>
+      <p id="page-status" role="status" aria-live="polite"></p>
+      <div id="notices" class="notices"></div>
 
+      <section id="submission" class="panel" aria-labelledby="submit-title" hidden>
+        <h2 id="submit-title" data-label="submitTitle">Proposer un avis</h2>
+        <p data-label="submitIntro">L’imam vérifie votre demande avant toute diffusion. Vos coordonnées restent privées.</p>
+        <button id="open-submission" class="secondary" type="button" data-label="openForm">Ouvrir le formulaire</button>
+        <form id="submit-form" hidden>
+          <div class="fields">
+            <label>
+              <span data-label="deceased">Nom du défunt</span>
+              <input name="name" dir="auto" required minlength="2" maxlength="120">
+            </label>
+            <label>
+              <span data-label="prayerDate">Date et heure de la prière (Algérie)</span>
+              <input name="prayer" type="datetime-local" required>
+            </label>
+            <label>
+              <span data-label="prayerPlace">Lieu public de la prière</span>
+              <input name="place" dir="auto" required minlength="2" maxlength="160">
+            </label>
+            <label>
+              <span data-label="cemeteryOptional">Cimetière (facultatif)</span>
+              <input name="cemetery" dir="auto" minlength="2" maxlength="160">
+            </label>
+            <label class="wide">
+              <span data-label="contact">Votre contact privé (téléphone ou e-mail)</span>
+              <input name="contact" dir="auto" required minlength="5" maxlength="160">
+            </label>
+          </div>
+          <details>
+            <summary data-label="terms">Règles de soumission</summary>
+            <div id="terms-body" lang="" dir="auto"></div>
+          </details>
+          <div class="consent">
+            <input id="accepted" name="accepted" type="checkbox" required>
+            <label for="accepted" data-label="accept">J’ai l’accord de la famille pour transmettre cet avis et j’accepte les règles de soumission.</label>
+          </div>
+          <a id="privacy-link" data-label="privacy" target="_blank" rel="noopener">Notice sur les données personnelles</a>
+          <div id="submit-challenge" class="challenge"></div>
+          <button type="submit" class="primary" data-label="send">Envoyer à la mosquée</button>
+          <p id="submit-status" role="status" aria-live="polite"></p>
+        </form>
+        <p id="submission-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="reporting" class="panel" aria-labelledby="report-title" hidden>
+        <h2 id="report-title" data-label="report">Signaler un avis</h2>
+        <p data-label="reportIntro">Le signalement est transmis à l’imam de la mosquée.</p>
+        <button id="open-report" class="secondary" type="button" data-label="openReport">Choisir un motif</button>
+        <form id="report-form" hidden>
+          <label for="reason" data-label="reason">Motif du signalement</label>
+          <select id="reason" name="reason" required>
+            <option value="" data-label="chooseReason">Choisir le motif</option>
+            <option value="family_opposition" data-label="familyOpposition">Opposition de la famille</option>
+            <option value="incorrect_details" data-label="incorrectDetails">Information erronée</option>
+            <option value="privacy" data-label="privateInformation">Information privée</option>
+            <option value="abuse" data-label="abuse">Contenu abusif</option>
+          </select>
+          <div id="report-challenge" class="challenge"></div>
+          <button type="submit" class="primary" data-label="sendReport">Envoyer le signalement</button>
+          <p id="report-status" role="status" aria-live="polite"></p>
+        </form>
+        <p id="reporting-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
