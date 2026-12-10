@@ -114,4 +114,3 @@ export function playlistEditor(mode, slides, translate) {
   });
   return { box, read };
 }
-

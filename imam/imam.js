@@ -3,7 +3,10 @@ import { playlistEditor, playlistLabels } from "./playlist.js";
 
 const labels = {
   fr: {
-    language: "Langue", title: "Panneau imam", login: "Se connecter ou s’inscrire", email: "Adresse e-mail",
+    language: "Langue", title: "Panneau imam", login: "Connexion imam",
+    tabPassword: "E-mail et mot de passe", tabOtp: "Code par e-mail",
+    email: "Adresse e-mail", password: "Mot de passe", signIn: "Se connecter",
+    invalidCredentials: "E-mail ou mot de passe incorrect.",
     sendCode: "Envoyer un code", code: "Code reçu par e-mail", verify: "Vérifier le code",
     changeEmail: "Changer d’adresse", mosque: "Mosquée", choose: "Choisir une mosquée",
     refresh: "Actualiser", logout: "Se déconnecter", application: "Conditions du module Janaza",
@@ -13,12 +16,17 @@ const labels = {
     imamCreated: "Avis publié directement par l’imam",
     shareLinkLabel: "Lien public pour les fidèles", copyShareLink: "Copier le lien fidèles",
     openShareLink: "Ouvrir la fiche publique", linkCopied: "Lien public copié.",
-    deceased: "Nom du défunt", prayerDate: "Date et heure de la prière (Algérie)", venue: "Lieu public de la prière",
+    backToPublic: "Voir la page publique Janaza",
+    deceased: "Nom du défunt", prayerDate: "Date et heure de la prière", venue: "Lieu public de la prière",
     cemetery: "Cimetière (facultatif)", preview: "Aperçu public",
     duty: "Vérifiez les informations et l’accord de la famille avant de publier.",
     reports: "Signalements", privacy: "Confidentialité", deletion: "Demander la suppression du compte",
     close: "Fermer l’avis", publish: "Publier", update: "Publier la correction", withdraw: "Retirer l’avis", reject: "Refuser la demande",
     confirmed: "Changement enregistré.", confirmWithdraw: "Retirer cet avis du portail et de la TV ?", confirmReject: "Refuser cette demande ?",
+    publishedModalTitle: "Avis publié",
+    updatedModalTitle: "Avis mis à jour",
+    publishedModalBody: "L’avis est maintenant visible sur la page publique et sur l’écran de la mosquée.",
+    modalClose: "Fermer",
     available: "Acceptez les conditions pour demander votre rattachement à cette mosquée.",
     terms_required: "Consultez et acceptez les conditions en vigueur pour continuer.",
     pending: "Rattachement en attente de validation par Salaty.", active: "Rattachement validé.",
@@ -38,7 +46,10 @@ const labels = {
     conflict: "Cet avis a été modifié. Actualisez la file avant de reprendre.",
   },
   ar: {
-    language: "اللغة", title: "لوحة الإمام", login: "تسجيل الدخول أو إنشاء حساب", email: "البريد الإلكتروني",
+    language: "اللغة", title: "لوحة الإمام", login: "تسجيل دخول الإمام",
+    tabPassword: "البريد وكلمة المرور", tabOtp: "رمز عبر البريد",
+    email: "البريد الإلكتروني", password: "كلمة المرور", signIn: "تسجيل الدخول",
+    invalidCredentials: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
     sendCode: "إرسال رمز", code: "الرمز المرسل بالبريد الإلكتروني", verify: "التحقق من الرمز",
     changeEmail: "تغيير البريد الإلكتروني", mosque: "المسجد", choose: "اختر مسجدًا",
     refresh: "تحديث", logout: "تسجيل الخروج", application: "شروط وحدة الجنازة",
@@ -48,12 +59,17 @@ const labels = {
     imamCreated: "إعلان منشور مباشرة من طرف الإمام",
     shareLinkLabel: "الرابط العام للمصلين", copyShareLink: "نسخ رابط المصلين",
     openShareLink: "فتح البطاقة العامة", linkCopied: "تم نسخ الرابط العام.",
-    deceased: "اسم المتوفى", prayerDate: "تاريخ الصلاة ووقتها (الجزائر)", venue: "المكان العام للصلاة",
+    backToPublic: "عرض الصفحة العامة للجنائز",
+    deceased: "اسم المتوفى", prayerDate: "تاريخ الصلاة ووقتها", venue: "المكان العام للصلاة",
     cemetery: "المقبرة (اختياري)", preview: "معاينة الإعلان العام",
     duty: "تحقق من المعلومات وموافقة العائلة قبل النشر.",
     reports: "البلاغات", privacy: "الخصوصية", deletion: "طلب حذف الحساب",
     close: "إغلاق الإعلان", publish: "نشر", update: "نشر التصحيح", withdraw: "سحب الإعلان", reject: "رفض الطلب",
     confirmed: "تم حفظ التغيير.", confirmWithdraw: "هل تريد سحب الإعلان من البوابة والشاشة؟", confirmReject: "هل تريد رفض الطلب؟",
+    publishedModalTitle: "تم نشر الإعلان",
+    updatedModalTitle: "تم تحديث الإعلان",
+    publishedModalBody: "الإعلان متاح الآن على الصفحة العامة وشاشة المسجد.",
+    modalClose: "إغلاق",
     available: "وافق على الشروط لطلب اعتمادك في هذا المسجد.", terms_required: "اطلع على الشروط الحالية ووافق عليها للمتابعة.",
     pending: "الطلب في انتظار اعتماد صلاتي.", active: "تم اعتماد صلاحيتك.",
     revoked: "تم إلغاء الصلاحية.", declined: "تم رفض الطلب.",
@@ -69,7 +85,10 @@ const labels = {
     denied: "تغيرت صلاحيتك أو الشروط. حدّث الوصول.", conflict: "عُدّل الإعلان. حدّث القائمة قبل المتابعة.",
   },
   en: {
-    language: "Language", title: "Imam dashboard", login: "Sign in or register", email: "Email address",
+    language: "Language", title: "Imam dashboard", login: "Imam sign in",
+    tabPassword: "Email & password", tabOtp: "Email code",
+    email: "Email address", password: "Password", signIn: "Sign in",
+    invalidCredentials: "Incorrect email or password.",
     sendCode: "Send a code", code: "Code sent by email", verify: "Verify code",
     changeEmail: "Change email", mosque: "Mosque", choose: "Select a mosque",
     refresh: "Refresh", logout: "Sign out", application: "Janaza module terms",
@@ -79,12 +98,17 @@ const labels = {
     imamCreated: "Notice published directly by the imam",
     shareLinkLabel: "Public link for worshippers", copyShareLink: "Copy public link",
     openShareLink: "Open public notice", linkCopied: "Public link copied.",
-    deceased: "Name of the deceased", prayerDate: "Prayer date and time (Algeria)", venue: "Public prayer venue",
+    backToPublic: "View public Janaza page",
+    deceased: "Name of the deceased", prayerDate: "Prayer date and time", venue: "Public prayer venue",
     cemetery: "Cemetery (optional)", preview: "Public preview",
     duty: "Verify the information and the family’s permission before publishing.",
     reports: "Reports", privacy: "Privacy notice", deletion: "Request account deletion",
     close: "Close notice", publish: "Publish", update: "Publish correction", withdraw: "Withdraw notice", reject: "Reject request",
     confirmed: "Change saved.", confirmWithdraw: "Withdraw this notice from the portal and the TV?", confirmReject: "Reject this request?",
+    publishedModalTitle: "Notice published",
+    updatedModalTitle: "Notice updated",
+    publishedModalBody: "The notice is now visible on the public page and on the mosque screen.",
+    modalClose: "Close",
     available: "Accept the terms to request authorization for this mosque.", terms_required: "Read and accept the current terms to continue.",
     pending: "Authorization is pending Salaty’s approval.", active: "Authorization approved.",
     revoked: "This authorization was revoked.", declined: "This application was declined.",
@@ -102,8 +126,19 @@ const labels = {
   },
 };
 
+const ERROR_KEYS = new Set([
+  "invalidCredentials", "invalidCode", "limited", "invalid", "network",
+  "missingConfig", "noTerms", "expired", "denied", "conflict",
+  "revoked", "declined", "screenInvalid", "screensUnavailable",
+]);
+const SUCCESS_KEYS = new Set(["confirmed", "linkCopied", "active", "codeSent"]);
+
 const byId = (id) => document.getElementById(id);
 const url = new URL(location.href);
+const passwordForm = byId("password-form");
+const otpPanel = byId("otp-panel");
+const tabPassword = byId("tab-password");
+const tabOtp = byId("tab-otp");
 const emailForm = byId("email-form");
 const codeForm = byId("code-form");
 const applicationForm = byId("application-form");
@@ -111,6 +146,7 @@ const noticeForm = byId("notice-form");
 const mosqueSelect = byId("mosque");
 const status = byId("status");
 const languageSelect = byId("language");
+const confirmDialog = byId("imam-confirm-dialog");
 let language = Object.hasOwn(labels, url.searchParams.get("lang")) ? url.searchParams.get("lang") : "fr";
 let email;
 let session;
@@ -121,11 +157,12 @@ let terms;
 let notices = [];
 let currentNotice;
 let creatingNotice = false;
+let lastPublishedUrl = "";
 
 const registrationLabels = {
-  fr: { registrationIntro: "Demandez l’accès Janaza pour votre mosquée.", stepEmail: "Vérifier l’e-mail", stepMosque: "Choisir la mosquée", stepApplication: "Envoyer la demande", readTerms: "Lire les conditions" },
-  ar: { registrationIntro: "اطلب صلاحية إدارة إعلانات الجنازة لمسجدك.", stepEmail: "تأكيد البريد", stepMosque: "اختيار المسجد", stepApplication: "إرسال الطلب", readTerms: "قراءة الشروط" },
-  en: { registrationIntro: "Request access to manage Janaza notices for your mosque.", stepEmail: "Verify email", stepMosque: "Choose the mosque", stepApplication: "Send the request", readTerms: "Read the terms" },
+  fr: { registrationIntro: "Publiez et validez les avis de janaza de votre mosquée.", stepEmail: "Se connecter", stepMosque: "Choisir la mosquée", stepApplication: "Valider l’accès", readTerms: "Lire les conditions" },
+  ar: { registrationIntro: "انشر وراجع إعلانات صلاة الجنازة الخاصة بمسجدك.", stepEmail: "تسجيل الدخول", stepMosque: "اختيار المسجد", stepApplication: "تأكيد الصلاحية", readTerms: "قراءة الشروط" },
+  en: { registrationIntro: "Publish and review Janaza notices for your mosque.", stepEmail: "Sign in", stepMosque: "Choose the mosque", stepApplication: "Verify access", readTerms: "Read the terms" },
 };
 
 function t(key) {
@@ -146,6 +183,26 @@ let pairingCode = remoteScreensEnabled ? url.hash.match(/^#pair=([0-9a-f]{8})$/i
 if (pairingCode) {
   url.hash = "";
   history.replaceState(null, "", url);
+}
+
+function selectLoginTab(mode) {
+  const isPassword = mode === "password";
+  tabPassword.setAttribute("aria-selected", String(isPassword));
+  tabOtp.setAttribute("aria-selected", String(!isPassword));
+  passwordForm.hidden = !isPassword;
+  otpPanel.hidden = isPassword;
+  setStatus(status, "");
+}
+
+function updatePublicPortalLink() {
+  const link = byId("public-portal-link");
+  if (!link) return;
+  const target = new URL("../janaza/", url);
+  const params = new URLSearchParams({ lang: language });
+  const slug = currentMosque?.slug || url.searchParams.get("mosque");
+  if (slug) params.set("mosque", slug);
+  target.search = params.toString();
+  link.href = target.href;
 }
 
 function renderScreens() {
@@ -183,7 +240,7 @@ function renderScreens() {
     save.className = "secondary";
     save.textContent = t("saveScreen");
     const remove = document.createElement("button");
-    remove.className = "secondary";
+    remove.className = "danger";
     remove.type = "button";
     remove.textContent = t("removeScreen");
     const configure = (removing) => act(async () => {
@@ -239,8 +296,12 @@ function renderRegistrationSteps() {
 }
 
 function setStatus(element, key) {
-  element.dataset.status = key;
-  element.textContent = key ? t(key) : "";
+  if (!element) return;
+  element.dataset.status = key || "";
+  if (key && ERROR_KEYS.has(key)) element.dataset.tone = "error";
+  else if (key && SUCCESS_KEYS.has(key)) element.dataset.tone = "success";
+  else delete element.dataset.tone;
+  element.textContent = key ? (t(key) || "") : "";
 }
 
 function translate() {
@@ -248,8 +309,12 @@ function translate() {
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
   document.title = t("title") + " — Salaty";
   languageSelect.value = language;
-  for (const element of document.querySelectorAll("[data-label]")) element.textContent = t(element.dataset.label);
+  for (const element of document.querySelectorAll("[data-label]")) {
+    const text = t(element.dataset.label);
+    if (text) element.textContent = text;
+  }
   for (const element of document.querySelectorAll("[data-status]")) setStatus(element, element.dataset.status);
+  updatePublicPortalLink();
 }
 
 async function request(path, payload, accessToken) {
@@ -262,7 +327,7 @@ async function request(path, payload, accessToken) {
   if (response.status === 204) return null;
   const result = await response.json().catch(() => null);
   if (!response.ok) {
-    throw Object.assign(new Error("Request failed"), { status: response.status, code: result?.code });
+    throw Object.assign(new Error("Request failed"), { status: response.status, code: result?.code || result?.error_code });
   }
   return result;
 }
@@ -294,12 +359,15 @@ function signedOut() {
   byId("terms-body").textContent = "";
   applicationForm.reset();
   clearEditor();
+  passwordForm.reset();
   codeForm.reset();
   codeForm.hidden = true;
   emailForm.hidden = false;
   byId("workspace").hidden = true;
   byId("login").hidden = false;
+  selectLoginTab("password");
   renderRegistrationSteps();
+  updatePublicPortalLink();
 }
 
 async function rpc(name, payload, authenticated = true) {
@@ -339,7 +407,7 @@ async function act(work, failure = errorLabel) {
     setStatus(status, failure(error));
   } finally {
     busy = false;
-    if (document.activeElement === document.body && !focus.closest("[hidden]")) focus.focus();
+    if (document.activeElement === document.body && focus && !focus.closest("[hidden]")) focus.focus();
   }
 }
 
@@ -395,6 +463,7 @@ async function showMosque() {
   terms = undefined;
   const access = currentMosque?.access_status;
   renderRegistrationSteps();
+  updatePublicPortalLink();
   setStatus(byId("mosque-status"), access || "");
   if (access === "active") {
     notices = await rpc("janaza_imam_inbox", { p_mosque_slug: currentMosque.slug });
@@ -424,7 +493,9 @@ async function showMosque() {
 
 async function loadMosques(preferredSlug) {
   mosques = await rpc("janaza_imam_mosques", {});
-  currentMosque = mosques.find((mosque) => mosque.slug === preferredSlug);
+  currentMosque =
+    mosques.find((mosque) => mosque.slug === preferredSlug) ||
+    mosques.find((mosque) => mosque.access_status === "active");
   renderMosques();
   return showMosque();
 }
@@ -486,6 +557,59 @@ function publicNoticeUrl(id) {
   const link = new URL("../janaza/", url);
   link.search = new URLSearchParams({ id, lang: language }).toString();
   return link.href;
+}
+
+async function copyOrShareUrl(shareUrl, statusNode) {
+  if (!shareUrl) return "";
+  if (navigator.share) {
+    try {
+      await navigator.share({ url: shareUrl });
+      return "";
+    } catch (error) {
+      if (error.name === "AbortError") return "";
+    }
+  }
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(shareUrl);
+    if (statusNode) setStatus(statusNode, "linkCopied");
+    return "linkCopied";
+  }
+  return "";
+}
+
+function openPublishedModal(notice, isUpdate) {
+  if (!confirmDialog || !notice) return;
+  const shareUrl = publicNoticeUrl(notice.id);
+  lastPublishedUrl = shareUrl;
+  byId("imam-confirm-title").textContent = t(isUpdate ? "updatedModalTitle" : "publishedModalTitle");
+  byId("imam-confirm-body").textContent = t("publishedModalBody");
+  const date = new Date(notice.prayer_at);
+  const formatted = Number.isFinite(date.getTime())
+    ? new Intl.DateTimeFormat(language === "ar" ? "ar-DZ" : language, {
+        timeZone: mosqueTimeZone(), dateStyle: "full", timeStyle: "short",
+      }).format(date)
+    : notice.prayer_at;
+  byId("imam-confirm-summary").textContent = [
+    notice.deceased_name,
+    formatted,
+    notice.prayer_place,
+    notice.cemetery || "",
+  ].filter(Boolean).join("\n");
+  byId("imam-confirm-url").textContent = shareUrl;
+  byId("imam-confirm-open").href = shareUrl;
+  byId("imam-confirm-share").hidden = false;
+  setStatus(byId("imam-confirm-copy-status"), "");
+  if (typeof confirmDialog.showModal === "function") {
+    if (!confirmDialog.open) confirmDialog.showModal();
+  } else {
+    confirmDialog.setAttribute("open", "");
+  }
+}
+
+function closePublishedModal() {
+  if (!confirmDialog) return;
+  if (typeof confirmDialog.close === "function" && confirmDialog.open) confirmDialog.close();
+  else confirmDialog.removeAttribute("open");
 }
 
 function renderEditorLabels() {
@@ -570,14 +694,50 @@ function openNewNotice() {
 
 function applyChange(action, details = {}) {
   if (!currentNotice) return;
+  const editedId = currentNotice.id;
   return act(async () => {
     await rpc("janaza_review", {
-      p_id: currentNotice.id, p_action: action, p_expected_version: currentNotice.version, ...details,
+      p_id: editedId, p_action: action, p_expected_version: currentNotice.version, ...details,
     });
     await showMosque();
+    if (action === "publish" || action === "update") {
+      const updated = notices.find((item) => item.id === editedId);
+      if (updated) {
+        openNotice(updated);
+        openPublishedModal(updated, action === "update");
+      }
+    }
     return "confirmed";
   });
 }
+
+tabPassword.addEventListener("click", () => { if (!busy) selectLoginTab("password"); });
+tabOtp.addEventListener("click", () => { if (!busy) selectLoginTab("otp"); });
+
+passwordForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  act(async () => {
+    const loginEmail = passwordForm.elements.email.value.trim();
+    const loginPassword = passwordForm.elements.password.value;
+    session = await request("/auth/v1/token?grant_type=password", {
+      email: loginEmail,
+      password: loginPassword,
+    });
+    if (!session?.access_token) {
+      throw Object.assign(new Error("Missing session"), { code: "invalid_credentials" });
+    }
+    passwordForm.reset();
+    byId("login").hidden = true;
+    byId("workspace").hidden = false;
+    return loadMosques(url.searchParams.get("mosque"));
+  }, (error) => {
+    if (error.status === 429) return "limited";
+    if (!session?.access_token && (error.status === 400 || error.status === 401 || error.code === "invalid_credentials")) {
+      return "invalidCredentials";
+    }
+    return errorLabel(error);
+  });
+});
 
 emailForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -609,7 +769,9 @@ codeForm.addEventListener("submit", (event) => {
 
 byId("change-email").addEventListener("click", () => {
   if (busy) return;
-  signedOut();
+  codeForm.reset();
+  codeForm.hidden = true;
+  emailForm.hidden = false;
   setStatus(status, "");
   emailForm.elements.email.focus();
 });
@@ -652,23 +814,14 @@ applicationForm.addEventListener("submit", (event) => {
 
 noticeForm.addEventListener("input", renderPreview);
 byId("new-notice").addEventListener("click", () => { if (!busy) openNewNotice(); });
-byId("copy-share-link").addEventListener("click", () => act(async () => {
-  const shareUrl = byId("share-link-url").textContent;
-  if (!shareUrl) return "";
-  if (navigator.share) {
-    try {
-      await navigator.share({ url: shareUrl });
-      return "";
-    } catch (error) {
-      if (error.name === "AbortError") return "";
-    }
-  }
-  if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(shareUrl);
-    return "linkCopied";
-  }
-  return "";
-}));
+byId("copy-share-link").addEventListener("click", () => act(() =>
+  copyOrShareUrl(byId("share-link-url").textContent, null),
+));
+byId("imam-confirm-copy")?.addEventListener("click", () => {
+  void copyOrShareUrl(lastPublishedUrl, byId("imam-confirm-copy-status"));
+});
+byId("imam-confirm-close")?.addEventListener("click", closePublishedModal);
+
 noticeForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const fields = new FormData(noticeForm);
@@ -687,7 +840,10 @@ noticeForm.addEventListener("submit", (event) => {
       });
       await showMosque();
       const created = notices.find((item) => item.id === createdId);
-      if (created) openNotice(created);
+      if (created) {
+        openNotice(created);
+        openPublishedModal(created, false);
+      }
       return "confirmed";
     });
     return;
@@ -726,4 +882,3 @@ if (config.supabaseUrl && config.supabasePublicKey && !config.supabasePublicKey.
 } else {
   setStatus(status, "missingConfig");
 }
-

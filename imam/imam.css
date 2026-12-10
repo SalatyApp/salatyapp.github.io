@@ -68,4 +68,3 @@
 .screen-playlist fieldset { min-inline-size: 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; }
 .screen-playlist .actions { margin-block-start: .75rem; }
 .screen-playlist > button { justify-self: start; }
-
