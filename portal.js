@@ -23,6 +23,20 @@ const labels = {
     termsChanged: "Les règles ont changé. Lisez-les et confirmez à nouveau.",
     appBanner: "Consulter cet avis hors ligne et partager la carte dans l’application Salaty.",
     openApp: "Ouvrir dans Salaty", installApp: "Télécharger Salaty",
+    chooseCountry: "Pays", selectCountryOption: "Sélectionnez un pays",
+    chooseCity: "Ville (commune uniquement)", selectCityOption: "Sélectionnez une ville",
+    chooseMosque: "Choisir votre mosquée", selectMosqueOption: "Sélectionnez une mosquée",
+    imamPortal: "Espace imam (publier ou valider un avis)",
+    submissionUnavailable: "Le formulaire de proposition est en cours d’activation pour ce portail.",
+    selectMosquesTitle: "Choisir les mosquées destinataires (1 à 10)",
+    selectAtLeastOneMosque: "Sélectionnez au moins une mosquée.",
+    destinationMosque: "Destinataire(s) :",
+    destinationWarning: "Vérifiez les mosquées, la ville et le pays avant d’envoyer. Chaque imam valide séparément avant toute diffusion.",
+    submitMultiSuccess: "Demande transmise aux mosquées sélectionnées. Elle reste privée jusqu’à la validation de chaque imam.",
+    cancelSubmission: "Erreur de mosquée ? Annuler ma demande",
+    cancelling: "Annulation…",
+    cancelSuccess: "Demande annulée. Vous pouvez maintenant choisir la bonne ville ou mosquée.",
+    cancelFailed: "Annulation impossible (délai expiré ou demande déjà traitée par l’imam).",
   },
   ar: {
     language: "اللغة", title: "إعلانات صلاة الجنازة", allNotices: "جميع إعلانات المسجد",
@@ -46,6 +60,20 @@ const labels = {
     termsChanged: "تغيرت القواعد. اقرأها وأعد الموافقة.",
     appBanner: "اعرض هذا الإعلان دون اتصال وشارك البطاقة عبر تطبيق صلاتي.",
     openApp: "فتح في تطبيق صلاتي", installApp: "تحميل صلاتي",
+    chooseCountry: "البلد", selectCountryOption: "اختر بلدًا",
+    chooseCity: "المدينة (البلدية فقط)", selectCityOption: "اختر مدينة",
+    chooseMosque: "اختر مسجدك", selectMosqueOption: "اختر مسجدًا",
+    imamPortal: "فضاء الإمام (نشر أو مراجعة إعلان)",
+    submissionUnavailable: "استمارة اقتراح الإعلانات قيد التفعيل على هذه البوابة.",
+    selectMosquesTitle: "اختر المساجد المستلمة (من 1 إلى 10)",
+    selectAtLeastOneMosque: "اختر مسجدًا واحدًا على الأقل.",
+    destinationMosque: "المساجد المستلمة:",
+    destinationWarning: "تحقّق من المساجد والمدينة والبلد قبل الإرسال. يراجع كل إمام الطلب بشكل مستقل قبل النشر.",
+    submitMultiSuccess: "تم إرسال الطلب إلى المساجد المختارة. يبقى الإعلان خاصًا حتى يوافق عليه كل إمام.",
+    cancelSubmission: "أخطأت في المسجد؟ إلغاء طلبي",
+    cancelling: "جارٍ الإلغاء…",
+    cancelSuccess: "تم إلغاء الطلب. يمكنك الآن اختيار المدينة أو المسجد الصحيح.",
+    cancelFailed: "تعذر الإلغاء (انتهت المهلة أو تمّت معالجة الطلب من طرف الإمام).",
   },
   en: {
     language: "Language", title: "Janaza notices", allNotices: "All notices from this mosque",
@@ -69,14 +97,37 @@ const labels = {
     termsChanged: "The submission rules changed. Read and accept them again.",
     appBanner: "View this notice offline and share the card in the Salaty app.",
     openApp: "Open in Salaty", installApp: "Download Salaty",
+    chooseCountry: "Country", selectCountryOption: "Select a country",
+    chooseCity: "City (single city only)", selectCityOption: "Select a city",
+    chooseMosque: "Choose your mosque", selectMosqueOption: "Select a mosque",
+    imamPortal: "Imam portal (publish or review a notice)",
+    submissionUnavailable: "The notice submission form is being activated on this portal.",
+    selectMosquesTitle: "Choose recipient mosques (1 to 10)",
+    selectAtLeastOneMosque: "Select at least one mosque.",
+    destinationMosque: "Recipient(s):",
+    destinationWarning: "Verify the mosques, city, and country before sending. Each imam reviews independently before publication.",
+    submitMultiSuccess: "Request sent to the selected mosques. It stays private until each imam approves it.",
+    cancelSubmission: "Wrong mosque? Cancel my request",
+    cancelling: "Cancelling…",
+    cancelSuccess: "Request cancelled. You can now select the right city or mosque.",
+    cancelFailed: "Unable to cancel (time window expired or already reviewed by the imam).",
   },
 };
 
 const byId = (id) => document.getElementById(id);
 const url = new URL(window.location.href);
 const noticeId = url.searchParams.get("id");
-const mosqueSlug = url.searchParams.get("mosque");
+let mosqueSlug = url.searchParams.get("mosque");
 const languageSelect = byId("language");
+const mosquePicker = byId("mosque-picker");
+const countryField = byId("country-field");
+const countrySelect = byId("country-select");
+const cityField = byId("city-field");
+const citySelect = byId("city-select");
+const mosqueSelect = byId("mosque-select");
+const submitMosquesBox = byId("submit-mosques-box");
+const submitMosquesList = byId("submit-mosques-list");
+const submitMosquesCount = byId("submit-mosques-count");
 let language = Object.hasOwn(labels, url.searchParams.get("lang")) ? url.searchParams.get("lang") : "fr";
 const pageStatus = byId("page-status");
 const notices = byId("notices");
@@ -84,10 +135,62 @@ const submitForm = byId("submit-form");
 const reportForm = byId("report-form");
 let termsVersion;
 let feed;
+let availableMosques = [];
+let selectedCountry = "";
+let selectedCity = "";
+let selectedTargetSlugs = new Set();
+let lastCancelToken = null;
 let refreshSequence = 0;
 let widgetScript;
 let submitWidget;
 let reportWidget;
+let autoOpenedSubmission = false;
+
+function formatLocation(mosque) {
+  return [mosque?.city, mosque?.country].filter(Boolean).join(", ");
+}
+
+function activeMosqueMeta() {
+  const fromDirectory = availableMosques.find((m) => m.slug === (feed?.mosque.slug || mosqueSlug));
+  return fromDirectory || feed?.mosque || null;
+}
+
+function mosquesInSameCity(meta) {
+  if (!meta?.country || !meta?.city) return [];
+  const c = meta.country.trim().toLowerCase();
+  const city = meta.city.trim().toLowerCase();
+  return availableMosques.filter(
+    (m) => (m.country || "").trim().toLowerCase() === c && (m.city || "").trim().toLowerCase() === city,
+  );
+}
+
+function localInputToIso(value, timeZone = "Africa/Algiers") {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value || "");
+  if (!match) return "";
+  const [, y, mo, d, h, mi] = match.map(Number);
+  const utcGuess = Date.UTC(y, mo - 1, d, h, mi);
+  try {
+    const formatter = new Intl.DateTimeFormat("en-CA", {
+      timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    });
+    const parts = Object.fromEntries(
+      formatter.formatToParts(new Date(utcGuess)).map(({ type, value: part }) => [type, part]),
+    );
+    const tzAsUtc = Date.UTC(
+      Number(parts.year), Number(parts.month) - 1, Number(parts.day),
+      Number(parts.hour), Number(parts.minute),
+    );
+    const offsetMinutes = Math.round((tzAsUtc - utcGuess) / 60000);
+    const sign = offsetMinutes >= 0 ? "+" : "-";
+    const abs = Math.abs(offsetMinutes);
+    const oh = String(Math.floor(abs / 60)).padStart(2, "0");
+    const om = String(abs % 60).padStart(2, "0");
+    return `${value}:00${sign}${oh}:${om}`;
+  } catch {
+    return `${value}:00+01:00`;
+  }
+}
 
 function setStatus(node, key) {
   node.dataset.status = key;
@@ -103,6 +206,149 @@ function refreshLabels() {
     node.textContent = labels[language][node.dataset.label];
   }
   for (const node of document.querySelectorAll("[data-status]")) setStatus(node, node.dataset.status);
+  updateImamPortalLink();
+  if (availableMosques.length) renderMosquePicker();
+}
+
+function updateImamPortalLink() {
+  const link = byId("imam-portal-link");
+  if (!link) return;
+  const target = new URL("../imam/", url);
+  const params = new URLSearchParams({ lang: language });
+  const activeSlug = feed?.mosque.slug || mosqueSlug;
+  if (activeSlug) params.set("mosque", activeSlug);
+  target.search = params.toString();
+  link.href = target.href;
+}
+
+function renderMosquePicker() {
+  if (!mosquePicker || !mosqueSelect || !countrySelect || !citySelect) return;
+  if (noticeId || availableMosques.length === 0) {
+    mosquePicker.hidden = true;
+    return;
+  }
+  const active = activeMosqueMeta();
+  if (active?.country && !selectedCountry) selectedCountry = active.country;
+  if (active?.city && !selectedCity) selectedCity = active.city;
+
+  const countries = [...new Set(availableMosques.map((m) => m.country).filter(Boolean))].sort();
+  if (countries.length === 1 && !selectedCountry) selectedCountry = countries[0];
+  countryField.hidden = countries.length <= 1;
+  countrySelect.replaceChildren(new Option(labels[language].selectCountryOption, ""));
+  for (const country of countries) countrySelect.add(new Option(country, country));
+  countrySelect.value = selectedCountry;
+
+  const byCountry = selectedCountry
+    ? availableMosques.filter((m) => m.country === selectedCountry)
+    : availableMosques;
+  const cities = [...new Set(byCountry.map((m) => m.city).filter(Boolean))].sort();
+  cityField.hidden = cities.length === 0;
+  citySelect.replaceChildren(new Option(labels[language].selectCityOption, ""));
+  for (const city of cities) citySelect.add(new Option(city, city));
+  if (selectedCity && !cities.includes(selectedCity)) selectedCity = "";
+  citySelect.value = selectedCity;
+
+  const filtered = selectedCity
+    ? byCountry.filter((m) => m.city === selectedCity)
+    : byCountry;
+  mosqueSelect.replaceChildren(new Option(labels[language].selectMosqueOption, ""));
+  for (const mosque of filtered) {
+    const loc = formatLocation(mosque);
+    const label = loc && !selectedCity ? `${mosque.name} — ${loc}` : mosque.name;
+    const option = new Option(label, mosque.slug);
+    option.dir = "auto";
+    mosqueSelect.add(option);
+  }
+  mosqueSelect.value = mosqueSlug || "";
+  mosquePicker.hidden = false;
+}
+
+function candidateMosquesForMultiSelect(meta) {
+  if (!meta) return [];
+  const sameCity = mosquesInSameCity(meta);
+  if (sameCity.length >= 2) return sameCity;
+  if (meta.country) {
+    const c = meta.country.trim().toLowerCase();
+    const sameCountry = availableMosques.filter((m) => (m.country || "").trim().toLowerCase() === c);
+    if (sameCountry.length >= 2) return sameCountry;
+  }
+  return availableMosques.length >= 2 ? availableMosques : [];
+}
+
+function renderSubmitDestination() {
+  const meta = activeMosqueMeta();
+  const destNode = byId("submit-destination");
+  if (!meta || !destNode) return;
+  const candidates = candidateMosquesForMultiSelect(meta);
+  const currentSlug = meta.slug || mosqueSlug;
+  if (selectedTargetSlugs.size === 0 && currentSlug) selectedTargetSlugs = new Set([currentSlug]);
+  if (candidates.length >= 2 && submitMosquesBox && submitMosquesList && submitMosquesCount) {
+    const validSlugs = new Set(candidates.map((m) => m.slug));
+    selectedTargetSlugs = new Set([...selectedTargetSlugs].filter((slug) => validSlugs.has(slug)));
+    if (selectedTargetSlugs.size === 0 && currentSlug && validSlugs.has(currentSlug)) {
+      selectedTargetSlugs.add(currentSlug);
+    }
+    submitMosquesBox.hidden = false;
+    submitMosquesCount.textContent = `${selectedTargetSlugs.size} / 10`;
+    submitMosquesList.replaceChildren();
+    for (const candidate of candidates) {
+      const row = document.createElement("label");
+      row.className = "consent";
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.value = candidate.slug;
+      box.checked = selectedTargetSlugs.has(candidate.slug);
+      box.disabled = !box.checked && selectedTargetSlugs.size >= 10;
+      box.addEventListener("change", () => {
+        if (box.checked) {
+          if (selectedTargetSlugs.size < 10) selectedTargetSlugs.add(candidate.slug);
+          else box.checked = false;
+        } else {
+          selectedTargetSlugs.delete(candidate.slug);
+        }
+        renderSubmitDestination();
+      });
+      const text = document.createElement("span");
+      text.dir = "auto";
+      const loc = formatLocation(candidate);
+      text.textContent = loc ? `${candidate.name} — ${loc}` : candidate.name;
+      row.append(box, text);
+      submitMosquesList.append(row);
+    }
+    const chosen = candidates.filter((m) => selectedTargetSlugs.has(m.slug));
+    if (chosen.length === 0) {
+      destNode.textContent = labels[language].selectAtLeastOneMosque;
+    } else {
+      const names = chosen.map((m) => {
+        const loc = formatLocation(m);
+        return loc ? `${m.name} (${loc})` : m.name;
+      }).join(" · ");
+      destNode.textContent = `${labels[language].destinationMosque} ${names}. ${labels[language].destinationWarning}`;
+    }
+  } else {
+    if (submitMosquesBox) submitMosquesBox.hidden = true;
+    const loc = formatLocation(meta);
+    const target = loc ? `${meta.name} — ${loc}` : meta.name;
+    destNode.textContent = `${labels[language].destinationMosque} ${target}. ${labels[language].destinationWarning}`;
+  }
+  destNode.hidden = false;
+}
+
+async function loadMosqueDirectory() {
+  if (!config.functionsUrl || noticeId) return;
+  try {
+    const { mosques } = await api("public-janaza", { mosques: "1" });
+    if (Array.isArray(mosques) && mosques.length) {
+      availableMosques = mosques;
+      renderMosquePicker();
+      renderSubmitDestination();
+      if (!mosqueSlug) setStatus(pageStatus, "chooseMosque");
+      return;
+    }
+  } catch {
+    // Fall back to the static hint when the directory endpoint is unavailable.
+  }
+  if (!mosqueSlug) setStatus(pageStatus, "invalidLink");
 }
 
 function noticeLink(params) {
@@ -114,7 +360,9 @@ function noticeLink(params) {
 function renderFeed() {
   const mosque = byId("mosque-name");
   const allNotices = byId("all-notices");
-  mosque.textContent = feed?.mosque.name ?? "";
+  const meta = activeMosqueMeta();
+  const loc = formatLocation(meta);
+  mosque.textContent = feed ? (loc ? `${feed.mosque.name} — ${loc}` : feed.mosque.name) : "";
   mosque.hidden = !feed;
   allNotices.hidden = !feed || !noticeId;
   if (feed && noticeId) allNotices.href = noticeLink({ mosque: feed.mosque.slug });
@@ -133,13 +381,27 @@ function renderFeed() {
   } else if (appBanner) {
     appBanner.hidden = true;
   }
-  byId("submission").hidden = !feed || Boolean(noticeId) || !config.privacyUrl || !config.turnstileSiteKey;
+  const canSubmit = Boolean(feed && !noticeId && config.privacyUrl && config.turnstileSiteKey);
+  const submissionRequested = window.location.hash === "#submission";
+  byId("submission").hidden = !canSubmit && !(feed && !noticeId && submissionRequested);
+  byId("open-submission").hidden = !canSubmit || !submitForm.hidden;
+  if (feed && !noticeId && !canSubmit && submissionRequested) {
+    setStatus(byId("submission-status"), "submissionUnavailable");
+  }
+  if (canSubmit && submissionRequested && !autoOpenedSubmission && submitForm.hidden) {
+    autoOpenedSubmission = true;
+    byId("submission").scrollIntoView?.({ behavior: "smooth" });
+    void openSubmission();
+  }
   byId("reporting").hidden = !feed || !noticeId || !config.turnstileSiteKey;
+  updateImamPortalLink();
+  renderSubmitDestination();
   notices.replaceChildren();
   if (!feed) return;
 
+  const tz = meta?.timezone || "Africa/Algiers";
   const formatter = new Intl.DateTimeFormat(language === "ar" ? "ar-DZ" : language, {
-    dateStyle: "full", timeStyle: "short", timeZone: "Africa/Algiers",
+    dateStyle: "full", timeStyle: "short", timeZone: tz,
   });
   for (const item of feed.items) {
     const prayer = new Date(item.prayer_at);
@@ -294,6 +556,10 @@ async function openReport() {
 function bindWrite(form, status, sectionStatus, action, payload, widget, success) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (form === submitForm && submitMosquesBox && !submitMosquesBox.hidden && selectedTargetSlugs.size === 0) {
+      setStatus(status, "selectAtLeastOneMosque");
+      return;
+    }
     const widgetId = widget();
     const challenge = widgetId !== undefined && window.turnstile?.getResponse(widgetId);
     if (!challenge) {
@@ -305,11 +571,18 @@ function bindWrite(form, status, sectionStatus, action, payload, widget, success
     button.disabled = true;
     setStatus(status, "sending");
     try {
-      await api(action, undefined, { ...payload(values), challenge_token: challenge });
+      const response = await api(action, undefined, { ...payload(values), challenge_token: challenge });
       form.reset();
       form.hidden = true;
       setStatus(status, "");
-      setStatus(sectionStatus, success);
+      if (form === submitForm) {
+        const isMulti = response?.count > 1;
+        setStatus(sectionStatus, isMulti ? "submitMultiSuccess" : success);
+        lastCancelToken = typeof response?.cancel_token === "string" ? response.cancel_token : null;
+        if (byId("cancel-box")) byId("cancel-box").hidden = !lastCancelToken;
+      } else {
+        setStatus(sectionStatus, success);
+      }
     } catch (error) {
       let message = error.message === "challenge_failed" ? "challenge" :
         error.message === "invalid_input" ? "invalid" : "network";
@@ -326,16 +599,23 @@ function bindWrite(form, status, sectionStatus, action, payload, widget, success
   });
 }
 
-bindWrite(submitForm, byId("submit-status"), byId("submission-status"), "submit-janaza", (form) => ({
-  mosque_slug: mosqueSlug,
-  deceased_name: form.get("name"),
-  prayer_at: form.get("prayer") + ":00+01:00",
-  prayer_place: form.get("place"),
-  cemetery: form.get("cemetery").trim() || null,
-  contact: form.get("contact"),
-  terms_version: termsVersion,
-  accepted: form.has("accepted"),
-}), () => submitWidget, "submitSuccess");
+bindWrite(submitForm, byId("submit-status"), byId("submission-status"), "submit-janaza", (form) => {
+  const meta = activeMosqueMeta();
+  const tz = meta?.timezone || "Africa/Algiers";
+  const slugs = submitMosquesBox && !submitMosquesBox.hidden
+    ? [...selectedTargetSlugs]
+    : [mosqueSlug];
+  return {
+    ...(slugs.length > 1 ? { mosque_slugs: slugs } : { mosque_slug: slugs[0] }),
+    deceased_name: form.get("name"),
+    prayer_at: localInputToIso(form.get("prayer"), tz),
+    prayer_place: form.get("place"),
+    cemetery: form.get("cemetery").trim() || null,
+    contact: form.get("contact"),
+    terms_version: termsVersion,
+    accepted: form.has("accepted"),
+  };
+}, () => submitWidget, "submitSuccess");
 bindWrite(reportForm, byId("report-status"), byId("reporting-status"), "report-janaza", (form) => ({
   id: noticeId, reason: form.get("reason"),
 }), () => reportWidget, "reportSuccess");
@@ -349,15 +629,74 @@ languageSelect.addEventListener("change", () => {
 });
 byId("open-submission").addEventListener("click", openSubmission);
 byId("open-report").addEventListener("click", openReport);
+byId("cancel-submission")?.addEventListener("click", async () => {
+  if (!lastCancelToken) return;
+  const button = byId("cancel-submission");
+  button.disabled = true;
+  setStatus(byId("submission-status"), "cancelling");
+  try {
+    await api("cancel-janaza", undefined, { cancel_token: lastCancelToken });
+    lastCancelToken = null;
+    byId("cancel-box").hidden = true;
+    setStatus(byId("submission-status"), "cancelSuccess");
+  } catch {
+    setStatus(byId("submission-status"), "cancelFailed");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function selectMosqueSlug(nextSlug) {
+  mosqueSlug = nextSlug || null;
+  selectedTargetSlugs = mosqueSlug ? new Set([mosqueSlug]) : new Set();
+  const next = new URL(url);
+  if (mosqueSlug) next.searchParams.set("mosque", mosqueSlug);
+  else next.searchParams.delete("mosque");
+  next.searchParams.set("lang", language);
+  history.replaceState(null, "", next);
+  feed = undefined;
+  lastCancelToken = null;
+  if (byId("cancel-box")) byId("cancel-box").hidden = true;
+  submitForm.reset();
+  submitForm.hidden = true;
+  autoOpenedSubmission = false;
+  setStatus(byId("submission-status"), "");
+  renderFeed();
+  if (mosqueSlug) {
+    setStatus(pageStatus, "loading");
+    refreshFeed();
+  } else {
+    setStatus(pageStatus, availableMosques.length ? "chooseMosque" : "invalidLink");
+  }
+}
+
+countrySelect?.addEventListener("change", () => {
+  selectedCountry = countrySelect.value;
+  selectedCity = "";
+  renderMosquePicker();
+  selectMosqueSlug(null);
+});
+citySelect?.addEventListener("change", () => {
+  selectedCity = citySelect.value;
+  renderMosquePicker();
+  selectMosqueSlug(null);
+});
+mosqueSelect?.addEventListener("change", () => {
+  selectMosqueSlug(mosqueSelect.value);
+});
 
 refreshLabels();
 if (!config.functionsUrl) setStatus(pageStatus, "missingConfig");
-else if (!noticeId && !mosqueSlug) setStatus(pageStatus, "invalidLink");
-else {
+else if (!noticeId && !mosqueSlug) {
   setStatus(pageStatus, "loading");
+  loadMosqueDirectory();
+} else {
+  setStatus(pageStatus, "loading");
+  if (!noticeId) loadMosqueDirectory();
   refreshFeed();
   window.setInterval(refreshFeed, 60_000);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refreshFeed();
   });
 }
+
