@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; frame-src https://challenges.cloudflare.com; connect-src 'self' https:; form-action 'self'; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; child-src https://challenges.cloudflare.com; connect-src 'self' https:; form-action 'self'; object-src 'none'; base-uri 'none'">
   <title>Avis de janaza – Salaty</title>
   <link rel="stylesheet" href="../portal.css">
   <script type="module" src="../portal.js"></script>
@@ -56,16 +56,18 @@
       <div id="notices" class="notices"></div>
 
       <section id="submission" class="panel" aria-labelledby="submit-title" hidden>
-        <h2 id="submit-title" data-label="submitTitle">Proposer un avis</h2>
+        <div class="panel-header">
+          <h2 id="submit-title" data-label="submitTitle">Proposer un avis</h2>
+          <button id="open-submission" class="primary" type="button" data-label="openForm">Ouvrir le formulaire</button>
+        </div>
         <p data-label="submitIntro">L’imam vérifie votre demande avant toute diffusion. Vos coordonnées restent privées.</p>
-        <button id="open-submission" class="secondary" type="button" data-label="openForm">Ouvrir le formulaire</button>
         <form id="submit-form" hidden>
           <fieldset id="submit-mosques-box" hidden>
-            <legend data-label="selectMosquesTitle">Mosquées destinataires (1 à 10)</legend>
+            <legend data-label="selectMosquesTitle">Choisir les mosquées destinataires (1 à 10)</legend>
             <p id="submit-mosques-count"></p>
-            <div id="submit-mosques-list" class="notices"></div>
+            <div id="submit-mosques-list" class="mosque-checklist"></div>
           </fieldset>
-          <p id="submit-destination" class="notice" dir="auto" hidden></p>
+          <p id="submit-destination" class="destination-box" dir="auto" hidden></p>
           <div class="fields">
             <label>
               <span data-label="deceased">Nom du défunt</span>
@@ -88,7 +90,7 @@
               <input name="contact" dir="auto" required minlength="5" maxlength="160">
             </label>
           </div>
-          <details>
+          <details open>
             <summary data-label="terms">Règles de soumission</summary>
             <div id="terms-body" lang="" dir="auto"></div>
           </details>
@@ -98,19 +100,26 @@
           </div>
           <a id="privacy-link" data-label="privacy" target="_blank" rel="noopener">Notice sur les données personnelles</a>
           <div id="submit-challenge" class="challenge"></div>
-          <button type="submit" class="primary" data-label="send">Envoyer à la mosquée</button>
+          <div id="challenge-retry-box" class="actions" hidden>
+            <button id="retry-challenge" class="secondary" type="button" data-label="retryChallenge">Recharger la vérification</button>
+          </div>
           <p id="submit-status" role="status" aria-live="polite"></p>
+          <div class="actions">
+            <button type="submit" class="primary" data-label="send">Envoyer à la mosquée</button>
+          </div>
         </form>
         <p id="submission-status" role="status" aria-live="polite"></p>
         <div id="cancel-box" class="actions" hidden>
-          <button id="cancel-submission" class="secondary" type="button" data-label="cancelSubmission">Erreur de ville ou mosquée ? Annuler ma demande</button>
+          <button id="cancel-submission" class="danger" type="button" data-label="cancelSubmission">Erreur de mosquée ? Annuler ma demande</button>
         </div>
       </section>
 
       <section id="reporting" class="panel" aria-labelledby="report-title" hidden>
-        <h2 id="report-title" data-label="report">Signaler un avis</h2>
+        <div class="panel-header">
+          <h2 id="report-title" data-label="report">Signaler un avis</h2>
+          <button id="open-report" class="secondary" type="button" data-label="openReport">Choisir un motif</button>
+        </div>
         <p data-label="reportIntro">Le signalement est transmis à l’imam de la mosquée.</p>
-        <button id="open-report" class="secondary" type="button" data-label="openReport">Choisir un motif</button>
         <form id="report-form" hidden>
           <label for="reason" data-label="reason">Motif du signalement</label>
           <select id="reason" name="reason" required>
@@ -121,8 +130,8 @@
             <option value="abuse" data-label="abuse">Contenu abusif</option>
           </select>
           <div id="report-challenge" class="challenge"></div>
-          <button type="submit" class="primary" data-label="sendReport">Envoyer le signalement</button>
           <p id="report-status" role="status" aria-live="polite"></p>
+          <button type="submit" class="primary" data-label="sendReport">Envoyer le signalement</button>
         </form>
         <p id="reporting-status" role="status" aria-live="polite"></p>
       </section>
@@ -131,5 +140,18 @@
       </div>
     </main>
   </div>
+
+  <dialog id="confirm-dialog" class="modal" aria-labelledby="confirm-title">
+    <div class="modal-badge" aria-hidden="true">✓</div>
+    <h2 id="confirm-title" data-label="confirmModalTitle">Demande envoyée</h2>
+    <p id="confirm-body"></p>
+    <div id="confirm-summary" class="modal-summary" dir="auto"></div>
+    <p id="confirm-cancel-status" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <button id="confirm-close" class="primary" type="button" data-label="confirmClose">OK, fermer</button>
+      <button id="confirm-cancel" class="danger" type="button" data-label="cancelSubmission" hidden>Erreur de mosquée ? Annuler ma demande</button>
+      <button id="confirm-another" class="secondary" type="button" data-label="submitAnother">Envoyer un autre avis</button>
+    </div>
+  </dialog>
 </body>
 </html>
