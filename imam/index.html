@@ -1,1 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https:; form-action 'self'; object-src 'none'; base-uri 'none'">
+  <title>Panneau imam — Salaty</title>
+  <link rel="stylesheet" href="../portal.css">
+  <link rel="stylesheet" href="./imam.css">
+  <script type="module" src="./imam.js"></script>
+</head>
+<body class="imam-page">
+  <div class="shell">
+    <header class="masthead">
+      <div class="wordmark">Salaty</div>
+      <label class="language">
+        <span data-label="language">Langue</span>
+        <select id="language">
+          <option value="fr">Français</option>
+          <option value="ar" lang="ar">العربية</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </label>
+    </header>
+    <main>
+      <div class="imam-heading">
+        <h1 data-label="title">Espace imam</h1>
+        <p data-label="registrationIntro">Demandez l’accès Janaza pour votre mosquée.</p>
+      </div>
+      <ol id="registration-steps" class="imam-steps">
+        <li aria-current="step"><span data-label="stepEmail">Vérifier l’e-mail</span></li>
+        <li><span data-label="stepMosque">Choisir la mosquée</span></li>
+        <li><span data-label="stepApplication">Envoyer la demande</span></li>
+      </ol>
+      <p id="status" role="status" aria-live="polite"></p>
+      <section id="login" class="panel" hidden>
+        <h2 data-label="login">Se connecter ou s’inscrire</h2>
+        <form id="email-form">
+          <label>
+            <span data-label="email">Adresse e-mail</span>
+            <input name="email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <button class="primary" data-label="sendCode">Envoyer un code</button>
+        </form>
+        <form id="code-form" hidden>
+          <label>
+            <span data-label="code">Code reçu par e-mail</span>
+            <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required>
+          </label>
+          <div class="actions">
+            <button class="primary" data-label="verify">Vérifier le code</button>
+            <button id="change-email" class="secondary" type="button" data-label="changeEmail">Changer d’adresse</button>
+          </div>
+        </form>
+      </section>
+
+      <div id="workspace" hidden>
+        <section class="panel">
+          <form id="mosque-form">
+            <label>
+              <span data-label="mosque">Mosquée</span>
+              <select id="mosque" name="mosque" required></select>
+            </label>
+            <div class="actions">
+              <button class="secondary" data-label="refresh">Actualiser</button>
+              <button id="logout" class="secondary" type="button" data-label="logout">Se déconnecter</button>
+            </div>
+          </form>
+          <p id="mosque-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="application" class="panel" hidden>
+          <h2 data-label="application">Conditions du module Janaza</h2>
+          <form id="application-form">
+            <label id="full-name-field">
+              <span data-label="fullName">Nom complet de l’imam</span>
+              <input name="fullName" dir="auto" autocomplete="name" minlength="2" maxlength="120">
+            </label>
+            <details class="imam-terms" open>
+              <summary data-label="readTerms">Lire les conditions</summary>
+              <div id="terms-body" dir="auto"></div>
+            </details>
+            <div class="consent">
+              <input id="accepted" name="accepted" type="checkbox" required>
+              <label for="accepted" data-label="accept">J’accepte les conditions pour cette mosquée et je prends en charge la vérification des avis que je publie.</label>
+            </div>
+            <button class="primary" data-label="apply">Enregistrer mon acceptation</button>
+          </form>
+        </section>
+
+        <section id="screens" class="panel" hidden>
+          <h2 data-label="screens">Mes écrans</h2>
+          <p id="screen-count"></p>
+          <form id="pair-screen">
+            <div class="fields">
+              <label><span data-label="screenCode">Code affiché sur la TV</span>
+                <input name="pairCode" dir="ltr" autocapitalize="characters" autocomplete="off" pattern="[0-9a-fA-F]{8}" maxlength="8" required>
+              </label>
+              <label><span data-label="screenName">Nom de l’écran</span>
+                <input name="screenName" dir="auto" maxlength="60" required>
+              </label>
+            </div>
+            <button class="primary" data-label="addScreen">Ajouter une TV</button>
+          </form>
+          <div id="screen-list" class="notices"></div>
+        </section>
+
+        <section id="inbox" class="panel" hidden>
+          <div class="actions">
+            <h2 data-label="inbox">Demandes et avis</h2>
+            <button id="new-notice" class="primary" type="button" data-label="newNotice">Publier un nouvel avis</button>
+          </div>
+          <p id="inbox-status" role="status" aria-live="polite"></p>
+          <div id="notices" class="notices"></div>
+        </section>
+
+        <section id="editor" class="panel" hidden>
+          <h2 id="editor-title" data-label="editor">Vérifier l’avis</h2>
+          <p id="private-contact" dir="auto"></p>
+          <div id="share-link-box" class="notice" hidden>
+            <p data-label="shareLinkLabel">Lien public pour les fidèles</p>
+            <p id="share-link-url" dir="ltr"></p>
+            <div class="actions">
+              <button id="copy-share-link" class="secondary" type="button" data-label="copyShareLink">Copier le lien fidèles</button>
+              <a id="open-share-link" class="secondary" target="_blank" rel="noopener" data-label="openShareLink">Ouvrir la fiche publique</a>
+            </div>
+          </div>
+          <form id="notice-form">
+            <div class="fields">
+              <label>
+                <span data-label="deceased">Nom du défunt</span>
+                <input name="deceased" dir="auto" minlength="2" maxlength="120" required>
+              </label>
+              <label>
+                <span data-label="prayerDate">Date et heure de la prière (Algérie)</span>
+                <input name="prayer" type="datetime-local" required>
+              </label>
+              <label>
+                <span data-label="venue">Lieu public de la prière</span>
+                <input name="venue" dir="auto" minlength="2" maxlength="160" required>
+              </label>
+              <label>
+                <span data-label="cemetery">Cimetière (facultatif)</span>
+                <input name="cemetery" dir="auto" minlength="2" maxlength="160">
+              </label>
+            </div>
+            <div>
+              <h3 data-label="preview">Aperçu public</h3>
+              <div id="preview" class="notice" dir="auto"></div>
+            </div>
+            <p data-label="duty">Vérifiez les informations et l’accord de la famille avant de publier.</p>
+            <div class="actions">
+              <button id="publish" class="primary" type="submit">Publier</button>
+              <button id="remove" class="secondary" type="button">Retirer l’avis</button>
+              <button id="close-editor" class="secondary" type="button" data-label="close">Fermer l’avis</button>
+            </div>
+          </form>
+          <div id="reports" hidden>
+            <h3 data-label="reports">Signalements</h3>
+            <ul id="report-list"></ul>
+          </div>
+        </section>
+      </div>
+      <div class="account-links">
+        <a id="privacy" data-label="privacy" rel="noopener" hidden>Confidentialité</a>
+        <a id="deletion" data-label="deletion" rel="noopener" hidden>Demander la suppression du compte</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
 
