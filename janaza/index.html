@@ -36,6 +36,22 @@
         <h1 data-label="title">Avis de janaza</h1>
         <a id="all-notices" data-label="allNotices" hidden>Tous les avis de la mosquée</a>
       </div>
+      <section id="mosque-picker" class="panel" hidden>
+        <div class="fields">
+          <label id="country-field">
+            <span data-label="chooseCountry">Pays</span>
+            <select id="country-select"></select>
+          </label>
+          <label id="city-field">
+            <span data-label="chooseCity">Ville (commune uniquement)</span>
+            <select id="city-select"></select>
+          </label>
+          <label class="wide">
+            <span data-label="chooseMosque">Mosquée</span>
+            <select id="mosque-select"></select>
+          </label>
+        </div>
+      </section>
       <p id="page-status" role="status" aria-live="polite"></p>
       <div id="notices" class="notices"></div>
 
@@ -44,13 +60,19 @@
         <p data-label="submitIntro">L’imam vérifie votre demande avant toute diffusion. Vos coordonnées restent privées.</p>
         <button id="open-submission" class="secondary" type="button" data-label="openForm">Ouvrir le formulaire</button>
         <form id="submit-form" hidden>
+          <fieldset id="submit-mosques-box" hidden>
+            <legend data-label="selectMosquesTitle">Mosquées destinataires (1 à 10)</legend>
+            <p id="submit-mosques-count"></p>
+            <div id="submit-mosques-list" class="notices"></div>
+          </fieldset>
+          <p id="submit-destination" class="notice" dir="auto" hidden></p>
           <div class="fields">
             <label>
               <span data-label="deceased">Nom du défunt</span>
               <input name="name" dir="auto" required minlength="2" maxlength="120">
             </label>
             <label>
-              <span data-label="prayerDate">Date et heure de la prière (Algérie)</span>
+              <span id="prayer-date-label" data-label="prayerDate">Date et heure de la prière</span>
               <input name="prayer" type="datetime-local" required>
             </label>
             <label>
@@ -80,6 +102,9 @@
           <p id="submit-status" role="status" aria-live="polite"></p>
         </form>
         <p id="submission-status" role="status" aria-live="polite"></p>
+        <div id="cancel-box" class="actions" hidden>
+          <button id="cancel-submission" class="secondary" type="button" data-label="cancelSubmission">Erreur de ville ou mosquée ? Annuler ma demande</button>
+        </div>
       </section>
 
       <section id="reporting" class="panel" aria-labelledby="report-title" hidden>
@@ -101,6 +126,9 @@
         </form>
         <p id="reporting-status" role="status" aria-live="polite"></p>
       </section>
+      <div class="account-links">
+        <a id="imam-portal-link" href="../imam/" data-label="imamPortal">Espace imam (publier ou valider un avis)</a>
+      </div>
     </main>
   </div>
 </body>
